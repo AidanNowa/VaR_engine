@@ -27,12 +27,14 @@ def portfolio_returns(returns, weights) -> pd.Series:
     daily_returns = daily_returns.sum(axis=1)
     return daily_returns
 
-def portfolio_values(prices, weights, initial_capital) -> pd.Series:
+def position_values(prices, weights, initial_capital) -> pd.Series:
     t_o = initial_capital * weights
     share_counts = t_o / prices.iloc[0]
     position_values_per_day = prices * share_counts
-    portfolio_values_per_day = position_values_per_day.sum(axis=1)
-    return portfolio_values_per_day
+    return position_values_per_day
+
+def portfolio_values(prices, weights, initial_capital) -> pd.Series:
+    return position_values(prices, weights, initial_capital).sum(axis=1)
     
 
 

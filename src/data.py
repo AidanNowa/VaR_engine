@@ -7,6 +7,19 @@ import numpy as np
 from pathlib import Path
 
 TICKERS = ["AAPL", "MSFT", "JPM", "JNJ", "XOM", "PG", "HD", "TLT", "EFA", "GLD"]
+EXPOSURES = {
+    "AAPL": "US equity - Technology",
+    "MSFT": "US equity - Technology",
+    "JPM": "US equity - Financials",
+    "JNJ": "US equity - Health care", 
+    "XOM": "US equity - Energy", 
+    "PG": "US equity - Consumer staples",
+    "HD": "US equity - Consumer discretionary", 
+    "TLT": "US Treasuries - 20+ year", 
+    "EFA": "International equity - developed", 
+    "GLD": "Commodity - gold"
+}
+
 CACHE_PATH = Path(__file__).resolve().parents[1] / "data" / "raw" #changing where data.py is will cause this to fail, update root level
 logger = logging.getLogger(__name__)
 

@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.data import load_prices, log_returns
+from src.data import TICKERS, EXPOSURES, load_prices, log_returns
 
 
 def _prices(values, start="2020-01-01"):
@@ -157,3 +157,6 @@ def test_incomplete_rows_are_dropped(tmp_path, monkeypatch):
 def test_returned_index_is_sorted(tmp_path, fake_fetch):
     df = load_prices(["AAA", "BBB"], "2020-01-01", cache_dir=tmp_path)
     assert df.index.is_monotonic_increasing
+
+def test_exposure_tickers_match(tmp_path, fake_fetch):
+    assert set(EXPOSURES) == set(TICKERS)
