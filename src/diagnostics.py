@@ -5,7 +5,7 @@ from scipy import stats
 from src.data import load_prices, log_returns
 from src.portfolio import make_weights, portfolio_returns
 
-TICKERS = ["AAPL", "MSFT", "JPM", "JNJ", "XOM", "PG", "HD", "TLT", "EFA", "GLD"]
+from src.data import TICKERS
 
 logger = logging.getLogger(__name__)
 

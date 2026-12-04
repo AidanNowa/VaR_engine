@@ -2,8 +2,7 @@
 import pandas as pd 
 from src.data import load_prices, log_returns
 
-TICKERS = ["AAPL", "MSFT", "JPM", "JNJ", "XOM", "PG", "HD", "TLT", "EFA", "GLD"]
-
+from src.data import TICKERS
 
 def make_weights(tickers, weights=None) -> pd.Series:
     if weights is None:

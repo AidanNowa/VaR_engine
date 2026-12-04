@@ -7,8 +7,7 @@ import numpy as np
 from src.data import load_prices, log_returns
 from src.portfolio import make_weights, portfolio_returns
 
-TICKERS = ["AAPL", "MSFT", "JPM", "JNJ", "XOM", "PG", "HD", "TLT", "EFA", "GLD"]
-
+from src.data import TICKERS
 
 def rolling_volatility(returns, window=250, annualize=True) -> pd.DataFrame:
     '''Must be shifted (.shift(1)) when forecasting to avoid lookahead'''
